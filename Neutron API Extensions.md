@@ -40,11 +40,15 @@ Snabb NFV associates a bandwidth reservation (Gbps) with each Port when it is cr
 
 The bandwidth reservation is taken into account when choosing which physical port of a server to use for a Neutron port. This is to ensure that the physical network capacity is appropriately shared with the virtual machines based on their expected bandwidth needs. (If a server has 8 x 10Gbps physical ports then it would be unfortunate to choose the same physical port for two Neutron Ports that each require 10Gbps of bandwidth.)
 
-The operator specifies a bandwidth reservation at Port creation time using the `binding:profile` attribute:
+The operator specifies a bandwidth reservation at Port creation time using the `binding:profile` attribute. Here is an example of a 6 Gbps reservation:
 
 ```
 neutron port-create ... --binding:profile type=dict zone_gbps=6
 ```
+
+(The default reservation is 1 Gbps.)
+
+## Port selection based on bandwidth reservation
 
 The physical port will be chosen in one of two ways, depending on whether bandwidth is oversubscribed:
 
