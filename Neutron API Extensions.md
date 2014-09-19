@@ -13,11 +13,46 @@ neutron net-create --provider:network_type=zone \
 
 The actual implementation of Zones for a specific operator's network is determined by an ML2 mechanism driver. Snabb NFV includes one such driver: `piesss`.
 
-## Zones mapped to PIESSS networks
+## Zones mapped to TeraStream
 
-# L2TPv3 Softwire
+Snabb NFV supports mapping zones onto Deutsche Telekom's [TeraStream](https://ripe67.ripe.net/archives/video/3/) network.
+
+TeraStream has these key characteristics:
+
+* Simple unified Layer-3 (IPv6) network.
+* 64 different services: infrastructure, voice, consumer internet, etc.
+* Service type encoded into IPv6 address (`PIESSS` coding).
+* Each server port has 64 unique IPv6 subnets (one for each service).
+
+The main challenge for Neutron is that TeraStream uses separate IPv6 subnets for each physical port. This means that no suitable IP address can be assigned to a Neutron port at the time it is created, which would be the standard Neutron behavior. Instead the IP address must be assigned after the Neutron Port is bound to a physical server port.
+
+Snabb NFV addresses this issue and connects Neutron ports to TeraStream as follows:
+
+* Define one Network for each of the 64 zones.
+* Define a template subnet for each network, for example `0::0/64`.
+* Ports are allocated template addresses at creation time, for example `0::42/64`. The template address is stored in the Port `fixed_ips` attribute.
+* Ports are assigned real addresses at portbinding time. The real address is determined by combining the Port's template IP address (for low address bits) with the appropriate subnet for the chosen physical port (for high address bits). The result is the real address and this is stored in the `zone_ip` field of the Port `vif_details` attribute.
+* Ports are also mapped to specific VLAN-IDs to match their real subnets.
 
 # Bandwidth reservation
+
+Snabb NFV associates a bandwidth reservation (Gbps) with each Port when it is created.
+
+The bandwidth reservation is taken into account when choosing which physical port of a server to use for a Neutron port. This is to ensure that the physical network capacity is appropriately shared with the virtual machines based on their expected bandwidth needs. (If a server has 8 x 10Gbps physical ports then it would be unfortunate to choose the same physical port for two Neutron Ports that each require 10Gbps of bandwidth.)
+
+The operator specifies a bandwidth reservation at Port creation time using the `binding:profile` attribute:
+
+```
+neutron port-create ... --binding:profile type=dict zone_gbps=6
+```
+
+The physical port will be chosen in one of two ways, depending on whether bandwidth is oversubscribed:
+
+1. If one or more physical ports has enough bandwidth available to support the new reservation without becoming oversubscribed, then the most heavily loaded of these ports is chosen. That is, the first priority is to fill up the ports that are already partly used.
+
+2. If the requested bandwidth is not readily available, and the server will be oversubscribed with the new reservation, then the least loaded port is chosen. That is, the second priority is to share the load as evenly as possible on servers that are oversubscribed.
+
+# L2TPv3 Softwire
 
 ## Scheduling Neutron ports to physical ports
 ## Oversubscribed
