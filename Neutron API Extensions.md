@@ -58,5 +58,19 @@ The physical port will be chosen in one of two ways, depending on whether bandwi
 
 # L2TPv3 Softwire
 
-## Scheduling Neutron ports to physical ports
-## Oversubscribed
+Snabb NFV supports L2TPv3 encapsulation for point-to-point Ethernet-over-IPv6 tunnels. Packets transmitted by the virtual machine will be encapsulated in L2TPv3 and packets received by the tunnel will be decapsulated and then sent to the virtual machine.
+
+The local L2TPv3 tunnel endpoint for the virtual machine is the IPv6 address and MAC address assigned by OpenStack (using the "zone" logic above). The next-hop gateway address is configured as a template address (e.g. `::1`) and then automatically moved into the same subnet as the virtual machine. The remaining configuration options are specified directly: the remote endpoint address, session ID, and cookie values.
+
+Example command:
+
+```
+neutron port-create ...
+                    --binding:profile type=dict \
+                        tunnel_type=L2TPv3 \
+                        l2tpv3_next_hop=::1 \
+                        l2tpv3_remote_ip=2003::1 \
+                        l2tpv3_session=00000000 \
+                        l2tpv3_local_cookie=7775557777755577 \
+                        l2tpv3_remote_cookie=8884448888844488
+```
