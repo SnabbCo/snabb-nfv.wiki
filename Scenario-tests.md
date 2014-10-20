@@ -148,9 +148,22 @@ The VMs cannot ping each other.
 
 ### Two VMs, bandwidth limited
 ### Two VMs, security group restricted
+
+* Check that security group is enforced.
+* Check that security group can be changed while VMs running.
+
 ### Two VMs, L2TPv3 tunnelled
-### Large zone file
+
+Tunnel to VMs to each other.
+
 ### Many VMs
+
+Test that booting 50 VMs on the same physical port works.
+
+### Network not available
+
+Test that an error occurs when trying to boot a VM on a network that is not available on the physical port (missing zone definition).
+
 ### Restart database
 ### Restart nova
 ### Restart neutron
