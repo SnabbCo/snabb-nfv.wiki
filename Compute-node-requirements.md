@@ -25,10 +25,9 @@ The details of how to reserve CPUs and assign them to Snabb Switch processes are
 #### Kernel parameters setup
 
 1. Disable the IOMMU: `intel_iommu=off`.
-2. Enable 1GB huge pages: `default_hugepagesz=1G hugepagesz=1G`.
-3. Reserve all memory for virtual machines as huge pages. Example for 256 x 1GB pages: `hugepages=256`.
-4. Reserve CPU cores for Snabb Switch traffic processes by isolating them from the Linux scheduler. Based on the example above: `isolcpus=0-3,18-21,36-39,54-57`.
+2. Reserve all memory for virtual machines as huge pages. Example for 24GB x 2MB pages: `hugepages=12288`.
+3. Reserve CPU cores for Snabb Switch traffic processes by isolating them from the Linux scheduler. Based on the example above: `isolcpus=0-3,18-21,36-39,54-57`.
 
 On Ubuntu 14.04 this could be accomplished with this line in `/etc/default/grub`:
 
-    GRUB_CMDLINE_LINUX_DEFAULT="default_hugepagesz=1G hugepagesz=1G hugepages=256 intel_iommu=off isolcpus=0-3,18-21,36-39,54-57"
+    GRUB_CMDLINE_LINUX_DEFAULT="hugepages=12288 intel_iommu=off isolcpus=0-3,18-21,36-39,54-57"
