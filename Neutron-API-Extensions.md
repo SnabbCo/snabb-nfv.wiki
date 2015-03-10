@@ -56,6 +56,23 @@ The physical port will be chosen in one of two ways, depending on whether bandwi
 
 2. If the requested bandwidth is not readily available, and the server will be oversubscribed with the new reservation, then the least loaded port is chosen. That is, the second priority is to share the load as evenly as possible on servers that are oversubscribed.
 
+# Stateless packet filtering
+
+Snabb NFV extends Security Groups with an option to operate statelessly.
+
+Stateless packet filtering has several advantages for NFV applications:
+
+1. Predictable performance under diverse traffic workloads.
+2. No limits to the number of TCP/UDP sessions handled by the VM.
+3. No CPU or memory overhead for maintaining a connection table.
+
+Stateless filtering can be enabled for a virtual machine port using the `packetfilter=stateless` option:
+
+```
+neutron port-create ...
+                    --binding:profile type=dict packetfilter=stateless
+```
+
 # L2TPv3 Softwire
 
 Snabb NFV supports L2TPv3 encapsulation for point-to-point Ethernet-over-IPv6 tunnels. Packets transmitted by the virtual machine will be encapsulated in L2TPv3 and packets received by the tunnel will be decapsulated and then sent to the virtual machine.
