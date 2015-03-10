@@ -73,6 +73,8 @@ neutron port-create ...
                     --binding:profile type=dict packetfilter=stateless
 ```
 
+Note: When applying stateless filtering to a port that will be used to initiate TCP connections, such as a management port, the [ephemeral port range](http://en.wikipedia.org/wiki/Ephemeral_port) should be allowed on ingress in order to accept return traffic.
+
 # L2TPv3 Softwire
 
 Snabb NFV supports L2TPv3 encapsulation for point-to-point Ethernet-over-IPv6 tunnels. Packets transmitted by the virtual machine will be encapsulated in L2TPv3 and packets received by the tunnel will be decapsulated and then sent to the virtual machine.
