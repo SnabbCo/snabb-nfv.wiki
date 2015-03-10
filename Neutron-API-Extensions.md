@@ -67,10 +67,10 @@ Example command:
 ```
 neutron port-create ...
                     --binding:profile type=dict \
-                        tunnel_type=L2TPv3 \
-                        l2tpv3_next_hop=::1 \
-                        l2tpv3_remote_ip=2003::1 \
-                        l2tpv3_session=00000000 \
-                        l2tpv3_local_cookie=7775557777755577 \
-                        l2tpv3_remote_cookie=8884448888844488
+tunnel_type=L2TPv3,\
+l2tpv3_next_hop=2003:10:1,\
+l2tpv3_remote_ip=2003:20::1,\
+l2tpv3_session=1,\
+l2tpv3_local_cookie=00000000,\
+l2tpv3_remote_cookie=00000000
 ```
