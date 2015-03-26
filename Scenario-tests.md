@@ -13,20 +13,78 @@ mechanism_drivers = logger,snabb
 zone_definition_file = /etc/neutron/ml2_zones.txt```
 ```
 
-Create the zone definition file `/etc/neutron/ml2_zones.txt`. This file has syntax `hostname|portname|zone|vlan|subnet` and tells Neutron how the physical network is setup:
+Create the zone definition file `/etc/neutron/ml2_zones.txt`. This file uses the JSON format and tells Neutron how the physical network is setup:
 
 * How many 10G NICs each compute host has. (So Neutron can connect a virtual machine to a suitable port.)
 * For each 10G NIC, the appropriate VLAN and subnet to use for each zone. (So that the virtual machine can be assigned a VLAN and IP address that match the physical port.)
 
+The format of the file is:
+```
+[
+  {
+    "host":"HOST NAME",
+    "port":"PORT NAME",
+    "zone":ZONE NAME,
+    "vlan":VLAN NUMBER,
+    "subnet":"SUBNET",
+    "used":[LIST OF IPs]
+  },
+....
+]
+```
 Here is an example `/etc/neutron/ml2_zones.txt` for one compute host `compute01` with two physical ports and zones 1-3 available:
 
 ```
-compute01|port1|1|101|2003:0:1::
-compute01|port1|2|102|2003:0:2::
-compute01|port1|3|103|2003:0:3::
-compute01|port2|1|201|2003:1:1::
-compute01|port2|1|202|2003:1:2::
-compute01|port2|1|202|2003:1:3::
+[
+  {
+    "host":"compute01",
+    "port":"port1",
+    "zone":1,
+    "vlan":101,
+    "subnet":"2003:0:1::/64",
+    "used":["2003:0:1::1","2003:0:1::2"]
+  },
+  {
+    "host":"compute01",
+    "port":"port1",
+    "zone":2,
+    "vlan":102,
+    "subnet":"2003:0:2::/64",
+    "used":["2003:0:2::1","2003:0:2::2"]
+  },
+  {
+    "host":"compute01",
+    "port":"port1",
+    "zone":3,
+    "vlan":103,
+    "subnet":"2003:0:3::/64",
+    "used":["2003:0:3::1","2003:0:3::2"]
+  },
+  {
+    "host":"compute01",
+    "port":"port2",
+    "zone":1,
+    "vlan":201,
+    "subnet":"2003:1:1::/64",
+    "used":["2003:1:1::1","2003:1:1::2"]
+  },
+  {
+    "host":"compute01",
+    "port":"port2",
+    "zone":2,
+    "vlan":202,
+    "subnet":"2003:1:2::/64",
+    "used":["2003:1:2::1","2003:1:2::2"]
+  },
+  {
+    "host":"compute01",
+    "port":"port2",
+    "zone":3,
+    "vlan":203,
+    "subnet":"2003:1:3::/64",
+    "used":["2003:1:3::1","2003:1:3::2"]
+  },
+]
 ````
 
 ## Create Neutron base networks and subnets
