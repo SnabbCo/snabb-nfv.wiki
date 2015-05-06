@@ -2,7 +2,9 @@ Here are some tips for how to relate the software [[Architecture]] to nuts and b
 
 ## Software installation
 
-There is only one file to install: `snabb`. To create this file you can checkout the [snabbswitch](https://github.com/SnabbCo/snabbswitch/) repository and run `make` at the top level to produce `src/snabb`. You can install this in a standard location such as `/usr/bin/snabb`.
+There is only one file to install: `snabb`
+
+To create this file you can checkout the [snabbswitch](https://github.com/SnabbCo/snabbswitch/) repository and run `make` at the top level to produce `src/snabb`. You can install this in a standard location such as `/usr/bin/snabb`.
 
 `snabb` is a stand-alone executable that contains all of the required functions as sub-commands (in the style of busybox).
 
