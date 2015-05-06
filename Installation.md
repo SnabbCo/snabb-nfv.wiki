@@ -32,7 +32,13 @@ The command line arguments for each process can be determined by reading the usa
 
 The processes print log messages to stdout and these should be redirected to a suitable location such as syslog.
 
-### `traffic` arguments
+### traffic process
+
+### Configuration
+
+You do not have to write configuration files for the traffic application: these are generated automatically by `neutron_sync_agent` based on the Neutron database configuration.
+
+### Command line options
 
 For the `traffic` process we recommend you consider using arguments similar to these:
 
