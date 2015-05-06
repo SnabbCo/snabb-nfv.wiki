@@ -36,7 +36,7 @@ The processes print log messages to stdout and these should be redirected to a s
 
 ### Configuration
 
-You do not have to write configuration files for the traffic application: these are generated automatically by `neutron_sync_agent` based on the Neutron database configuration.
+You do not have to write configuration files for the traffic application. These are generated automatically by `neutron_sync_agent` based on the Neutron database configuration.
 
 ### Command line options
 
@@ -50,4 +50,4 @@ For the `traffic` process we recommend you consider using arguments similar to t
 
 The traffic process is designed to be safe to restart. If it detects an error it will terminate with a message and expect to be restarted. Once restarted it will continue serving traffic for the virtual machines. (Stateful packet filtering connection tables are reset during restarts, however.)
 
-We recommend you always restart the traffic process when it terminates, after some reasonable delay (e.g. between one and ten seconds).
+We recommend that the traffic process is always restarted automatically when it terminates, after some reasonable delay (e.g. between one and ten seconds).
