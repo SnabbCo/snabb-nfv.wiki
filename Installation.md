@@ -14,7 +14,7 @@ The relevant usages are:
 
 * [`snabb snabbnfv neutron-sync-agent ...`](https://github.com/SnabbCo/snabbswitch/tree/master/src/program/snabbnfv/neutron_sync_agent) on the compute nodes to poll the master for configuration updates.
 
-* [`snabb snabbnfv neutron2snabb ...`](https://github.com/SnabbCo/snabbswitch/tree/master/src/program/snabbnfv/neutron2snabb) to translate the Neutron database into configuration files for the local traffic processes. This command is called automatically from `neutron_sync_agent`.
+* [`snabb snabbnfv neutron2snabb ...`](https://github.com/SnabbCo/snabbswitch/tree/master/src/program/snabbnfv/neutron2snabb) to translate the Neutron database into configuration files for the local traffic processes. This command is called automatically from `neutron-sync-agent`.
 
 The `traffic` command has no external software dependencies. Other commands expect certain programs to be in the `PATH` to call: `snabb`, `git`, `mysqldump`, `diff`, and standard shellutils.
 
@@ -22,8 +22,8 @@ The `traffic` command has no external software dependencies. Other commands expe
 
 These are the services that should run in addition to OpenStack itself:
 
-* `neutron_sync_master`: One instance per database server.
-* `neutron_sync_agent`: One instance per compute node.
+* `neutron-sync-master`: One instance per database server.
+* `neutron-sync-agent`: One instance per compute node.
 * `traffic`: One instance per 10G traffic port on each compute node.
 
 The traffic process should run on a reserved CPU core (see [[Compute node requirements]]). The core can be assigned with `taskset -c <core> snabb snabbnfv traffic ...`. Note: The command `numactl` seems to be incompatible with the Linux `isolcpus` feature and for this reason it is not recommended.
