@@ -38,7 +38,7 @@ For the `traffic` process we recommend you consider using arguments similar to t
 
 * `--load-report-interval 5` for one-line summaries of traffic load every five seconds.
 * `--link-report-interval 60` for a summary of internal traffic within the process every one minute.
-* `--debug-report-interval 600` for a dump of the NIC internal counter and status registers every 10 minutes.
+* `--debug-report-interval 600` for a dump of the NIC hardware counter and status registers every 10 minutes.
 
 ### `traffic` restarts
 
