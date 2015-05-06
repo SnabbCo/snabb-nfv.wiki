@@ -32,7 +32,7 @@ The command line arguments for each process can be determined by reading the usa
 
 The processes print log messages to stdout and these should be redirected to a suitable location such as syslog.
 
-### traffic process
+## Traffic process
 
 ### Configuration
 
