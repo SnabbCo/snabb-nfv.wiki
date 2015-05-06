@@ -28,11 +28,6 @@ These are the services that should run in addition to OpenStack itself:
 * `neutron-sync-agent`: One instance per compute node.
 * `traffic`: One instance per 10G traffic port on each compute node.
 
-The traffic process should run on a reserved CPU core (see [[Compute node requirements]]). The core can be assigned with `taskset -c <core> snabb snabbnfv traffic ...`. Note: The command `numactl` seems to be incompatible with the Linux `isolcpus` feature and for this reason it is not recommended.
-
-The designated core should be selected from a NUMA node that corresponds to the PCI device the traffic process is attaching to. Checking the NUMA node assignment for device 0000:00:03. can be done like this:
-* `cat /sys/bus/pci/devices/0000:00:03.0/numa_node`
-
 The command line arguments for each process can be determined by reading the usage and considering whether the default is suitable.
 
 The processes print log messages to stdout and these should be redirected to a suitable location such as syslog.
@@ -42,6 +37,15 @@ The processes print log messages to stdout and these should be redirected to a s
 ### Configuration
 
 You do not have to write configuration files for the traffic application. These are generated automatically by `neutron_sync_agent` based on the Neutron database configuration.
+
+### CPU affinity
+
+The traffic process should run on a reserved CPU core (see [[Compute node requirements]]). The core can be assigned with `taskset -c <core> snabb snabbnfv traffic ...`.
+
+Note: The command `numactl` seems to be incompatible with the Linux `isolcpus` feature and for this reason it is not recommended.
+
+The designated core should be selected from a NUMA node that corresponds to the PCI device the traffic process is attaching to. Checking the NUMA node assignment for device 0000:00:03. can be done like this:
+* `cat /sys/bus/pci/devices/0000:00:03.0/numa_node`
 
 ### Command line options
 
