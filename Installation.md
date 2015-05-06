@@ -30,6 +30,8 @@ The traffic process should run on a reserved CPU core (see [[Compute node requir
 
 The command line arguments for each process can be determined by reading the usage and considering whether the default is suitable.
 
+The processes print log messages to stdout and these should be redirected to a suitable location such as syslog.
+
 ### `traffic` arguments
 
 For the `traffic` process we recommend you consider using arguments similar to these:
