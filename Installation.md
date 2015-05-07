@@ -47,14 +47,6 @@ Note: The command `numactl` seems to be incompatible with the Linux `isolcpus` f
 The designated core should be selected from a NUMA node that corresponds to the PCI device the traffic process is attaching to. Checking the NUMA node assignment for device 0000:00:03. can be done like this:
 * `cat /sys/bus/pci/devices/0000:00:03.0/numa_node`
 
-### Command line options
-
-For the `traffic` process we recommend you consider using arguments similar to these:
-
-* `--load-report-interval 5` for one-line summaries of traffic load every five seconds.
-* `--link-report-interval 60` for a summary of internal traffic within the process every one minute.
-* `--debug-report-interval 600` for a dump of the NIC hardware counter and status registers every 10 minutes.
-
 ### `traffic` restarts
 
 The traffic process is designed to be safe to restart. If it detects an error it will terminate with a message and expect to be restarted. Once restarted it will continue serving traffic for the virtual machines. (Stateful packet filtering connection tables are reset during restarts, however.)
