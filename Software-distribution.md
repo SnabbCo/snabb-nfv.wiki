@@ -1,1 +1,0 @@
-Description of software components and where to find them.
