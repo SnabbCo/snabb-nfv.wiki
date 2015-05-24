@@ -1,1 +1,1 @@
-This information has moved to [src/program/snabbnfv/doc/installation.md](https://github.com/SnabbCo/snabbswitch/blob/next/src/program/snabbnfv/doc/installation.md).
+This information has moved to [src/program/snabbnfv/doc/](https://github.com/SnabbCo/snabbswitch/blob/next/src/program/snabbnfv/doc/).
